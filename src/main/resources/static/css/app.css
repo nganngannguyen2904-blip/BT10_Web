@@ -1,0 +1,200 @@
+:root {
+    --bg-canvas: #f1f5f9;
+    --bg-sidebar: #0f172a;
+    --bg-sidebar-hover: rgba(148, 163, 184, 0.14);
+    --brand-primary: #4f46e5;
+    --brand-secondary: #0d9488;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --card-border: #e2e8f0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+}
+
+/* Split-screen Auth Portal */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.auth-hero {
+    flex: 1 1 46%;
+    background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.28), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.35), transparent 50%),
+                linear-gradient(135deg, #0b1120 0%, #1e1b4b 55%, #0f172a 100%);
+    color: #f8fafc;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-panel {
+    flex: 1 1 54%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+}
+
+.feature-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1rem;
+    backdrop-filter: blur(8px);
+}
+
+.demo-chip {
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.demo-chip:hover {
+    transform: translateY(-1px);
+}
+
+/* Dashboard Layout */
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 268px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 0.72rem 0.95rem;
+    border-radius: 0.7rem;
+    font-weight: 500;
+    font-size: 0.94rem;
+    transition: all 0.15s ease;
+}
+
+.sidebar .nav-btn:hover {
+    background: var(--bg-sidebar-hover);
+    color: #ffffff;
+}
+
+.sidebar .nav-btn.active {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.65);
+}
+
+.main-workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.9rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.workspace-body {
+    padding: 1.5rem 1.75rem;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+.jwt-visual-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    word-break: break-all;
+    line-height: 1.55;
+}
+
+.jwt-part-header { color: #fb7185; }
+.jwt-part-payload { color: #c084fc; }
+.jwt-part-sig { color: #22d3ee; }
+
+.code-dark {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.85rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    max-height: 220px;
+    overflow: auto;
+}
+
+.avatar-option {
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 2px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.avatar-option.selected,
+.avatar-option:hover {
+    border-color: var(--brand-primary);
+    transform: scale(1.06);
+}
+
+@media (max-width: 991.98px) {
+    .auth-hero {
+        flex: 1 1 100%;
+        padding: 2rem;
+    }
+    .dashboard-shell {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Spring Boot App (Maven)",
+      "type": "shell",
+      "command": ".\\mvnw.cmd spring-boot:run",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Build & Package (Maven)",
+      "type": "shell",
+      "command": ".\\mvnw.cmd clean package -DskipTests",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Automated Tests (Maven)",
+      "type": "shell",
+      "command": ".\\mvnw.cmd test",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
